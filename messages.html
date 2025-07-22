@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome CDN -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100">
+    <!-- Navigation -->
+    <nav class="flex items-center justify-between p-4 bg-green-400 text-white">
+        <div><img src="./img/logo.png" alt="Logo" class="h-10" /></div>
+        <div class="flex items-center space-x-4">
+            <div class="p-2 rounded-full hover:bg-green-500 cursor-pointer">
+                <i class="fas fa-bell"></i>
+            </div>
+            <img src="./img/unsplash_DItYlc26zVI.png" alt="Profile" class="h-10 w-10 rounded-full">
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-4 flex flex-col lg:flex-row gap-5">
+        <!-- Sidebar -->
+        <aside class="w-full lg:w-1/4 bg-green-400 rounded-lg">
+            <div class="p-4">
+                <div class="flex items-center mb-6">
+                    <img src="./img/unsplash_DItYlc26zVI.png" alt="Profile" class="h-12 w-12 rounded-full mr-3">
+                    <div>
+                        <p class="font-bold text-white">Madam Zaynab</p>
+                        <p class="text-sm text-white">Consumer Account</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul class="space-y-2 font-bold text-white cursor-pointer" id="clickText">
+                        <li class="p-3 rounded hover:bg-green-500">
+                            <a href="./consumerDash.html" class="flex items-center">
+                                <i class="fas fa-home mr-3"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="p-3 rounded hover:bg-green-500">
+                            <a href="./ordersAnddeliveries.html" class="flex items-center">
+                                <i class="fas fa-truck mr-3"></i>Orders & Deliveries
+                            </a>
+                        </li>
+                        <li class="p-3 rounded hover:bg-green-500">
+                            <a href="./savedItems.html" class="flex items-center">
+                                <i class="fas fa-heart mr-3"></i>Saved Items
+                            </a>
+                        </li>
+                        <li class="p-3 rounded bg-green-600 text-orange-400">
+                            <a href="./messages.html" class="flex items-center">
+                                <i class="fas fa-envelope mr-3"></i>Messages
+                            </a>
+                        </li>
+                        <li class="p-3 rounded hover:bg-green-500">
+                            <a href="./Wallet&Payment.html" class="flex items-center">
+                                <i class="fas fa-wallet mr-3"></i>Wallet & Payments
+                            </a>
+                        </li>
+                        <li class="p-3 rounded hover:bg-green-500">
+                            <a href="./settings.html" class="flex items-center">
+                                <i class="fas fa-cog mr-3"></i>Settings
+                            </a>
+                        </li>
+                        <li class="p-3 rounded hover:bg-green-500">
+                            <a href="./loggedout.html" class="flex items-center">
+                                <i class="fas fa-cog mr-3"></i>Log out
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+               
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="w-full lg:w-3/4 bg-white rounded-lg shadow-sm">
+            <div class="flex flex-col lg:flex-row h-full">
+                <!-- Chat List -->
+                <div class="w-full lg:w-2/5 border-r border-gray-200">
+                    <div class="p-4 border-b border-gray-200">
+                        <div class="relative">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                            <input type="text" placeholder="Search messages..."
+                                class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400">
+                        </div>
+                    </div>
+
+                    <div class="p-4 border-b border-gray-200">
+                        <h3 class="font-bold text-green-400">Recent Chats</h3>
+                    </div>
+
+                    <div class="overflow-y-auto" style="max-height: 500px;">
+                        <!-- Chat Item 1 -->
+                        <div
+                            class="flex items-center p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer bg-green-50">
+                            <div class="mr-3">
+                                <img src="./img/green acre.png" alt="Farm" class="h-12 w-12 rounded-full">
+                            </div>
+                            <div class="flex-grow">
+                                <div class="font-semibold">Green Acres Farm</div>
+                                <div class="text-sm text-gray-500">Order #1234</div>
+                            </div>
+                            <div class="text-sm text-gray-500">12:30 PM</div>
+                        </div>
+
+                        <!-- Chat Item 2 -->
+                        <div class="flex items-center p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer">
+                            <div class="mr-3">
+                                <img src="./img/local food bank.png" alt="Food Bank" class="h-12 w-12 rounded-full">
+                            </div>
+                            <div class="flex-grow">
+                                <div class="font-semibold">Local Food Bank</div>
+                                <div class="text-sm text-gray-500">Thank you for your donation</div>
+                            </div>
+                            <div class="text-sm text-gray-500">Yesterday</div>
+                        </div>
+
+                        <!-- Chat Item 3 -->
+                        <div class="flex items-center p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer">
+                            <div class="mr-3">
+                                <img src="./img/supp.png" alt="Support" class="h-12 w-12 rounded-full">
+                            </div>
+                            <div class="flex-grow">
+                                <div class="font-semibold">Support Team</div>
+                                <div class="text-sm text-gray-500">How can we help you today?</div>
+                            </div>
+                            <div class="text-sm text-gray-500">2d ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat View -->
+                <div class="w-full lg:w-3/5 flex flex-col">
+                    <!-- Chat Header -->
+                    <div class="flex items-center justify-between p-4 border-b border-gray-200">
+                        <div class="flex items-center">
+                            <img src="./img/green acre.png" alt="Farm" class="h-10 w-10 rounded-full mr-3">
+                            <div>
+                                <div class="font-semibold">Green Acres Farm</div>
+                                <div class="text-xs text-green-400">Online</div>
+                            </div>
+                        </div>
+                        <div class="flex space-x-4">
+                            <button class="text-gray-500 hover:text-green-400">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                            <button class="text-gray-500 hover:text-green-400">
+                                <i class="fas fa-video"></i>
+                            </button>
+                            <button class="text-gray-500 hover:text-green-400">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Messages Container -->
+                    <div class="flex-grow p-4 overflow-y-auto" style="max-height: 400px;">
+                        <!-- Received Message -->
+                        <div class="flex mb-4">
+                            <img src="./img/green acre.png" alt="Farm" class="h-8 w-8 rounded-full mr-3 mt-1">
+                            <div>
+                                <div class="bg-gray-100 p-3 rounded-lg max-w-xs lg:max-w-md">
+                                    <p>Hello! Thank you for your interest in our organic vegetables.</p>
+                                </div>
+                                <div class="text-xs text-gray-500 mt-1">10:30 AM</div>
+                            </div>
+                        </div>
+
+                        <!-- Sent Message -->
+                        <div class="flex justify-end mb-4">
+                            <div class="text-right">
+                                <div class="bg-green-400 text-white p-3 rounded-lg max-w-xs lg:max-w-md inline-block">
+                                    <p>Hi! I'd like to know more about your tomatoes.</p>
+                                </div>
+                                <div class="text-xs text-gray-500 mt-1">10:32 AM</div>
+                            </div>
+                        </div>
+
+                        <!-- Received Message -->
+                        <div class="flex mb-4">
+                            <img src="./img/green acre.png" alt="Farm" class="h-8 w-8 rounded-full mr-3 mt-1">
+                            <div>
+                                <div class="bg-gray-100 p-3 rounded-lg max-w-xs lg:max-w-md">
+                                    <p>Our tomatoes are freshly picked and organic. We have both cherry and regular
+                                        varieties available.</p>
+                                </div>
+                                <div class="text-xs text-gray-500 mt-1">10:33 AM</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Message Input -->
+                    <div class="p-4 border-t border-gray-200">
+                        <div class="flex items-center">
+                            <textarea
+                                class="flex-grow border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-400 resize-none"
+                                placeholder="Type a message..." rows="1"></textarea>
+                            <button class="ml-3 bg-green-400 hover:bg-green-500 text-white p-2 rounded-full">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const text = document.getElementById('clickText');
+        const listItems = text.querySelectorAll('li');
+
+        listItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Remove active class from all items
+                listItems.forEach(li => li.classList.remove('bg-green-600', 'text-orange-400'));
+                // Add active class to clicked item
+                item.classList.add('bg-green-600', 'text-orange-400');
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impact Reports</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-100">
+    <div class="flex flex-col lg:flex-row min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-full lg:w-64 bg-green-600 text-white p-6">
+            <h1 class="text-2xl font-bold mb-8">FarmFood Hub</h1>
+
+            <nav class="space-y-3">
+                <a href="./foodBankDashbord.html" class="flex items-center p-3 rounded-lg hover:bg-green-700">
+                    <i class="fas fa-th-large mr-3"></i> Dashboard
+                </a>
+                <a href="./fbProfile.html" class="flex items-center p-3 rounded-lg hover:bg-green-700">
+                    <i class="fas fa-user mr-3"></i> Profile
+                </a>
+                <a href="./inventory.html" class="flex items-center p-3 rounded-lg hover:bg-green-700">
+                    <i class="fas fa-chart-bar mr-3"></i> Inventory
+                </a>
+                <a href="./orders.html" class="flex items-center p-3 rounded-lg hover:bg-green-700">
+                    <i class="fas fa-box mr-3"></i> Orders
+                </a>
+                <a href="./impactpage.html" class="flex items-center p-3 rounded-lg bg-green-700">
+                    <i class="fas fa-chart-line mr-3"></i> Reports
+                </a>
+                <div class="flex items-center p-3 rounded-lg hover:bg-green-700 cursor-pointer">
+                    <i class="fas fa-network-wired mr-3"></i> Requests
+                </div>
+                <a href="./settingsPages.html" class="flex items-center p-3 rounded-lg hover:bg-green-700">
+                    <i class="fas fa-cog mr-3"></i> Settings
+                </a>
+            </nav>
+
+            <div class="mt-8 p-3 rounded-lg hover:bg-green-700 cursor-pointer">
+                <a href="./loggedout.html" class="flex items-center">
+                    <i class="fas fa-sign-out-alt mr-3"></i> Log Out
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6">
+            <!-- Header -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-green-600">Impact Reports</h2>
+                <p class="text-gray-600">Track and analyze the impact of your food bank operations</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="text-red-500 mb-3">
+                        <i class="fas fa-times text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Total Donation</h3>
+                    <div class="text-2xl font-bold text-green-600 mb-1">156,780 kg</div>
+                    <div class="text-sm text-green-500">+12.3% from last month</div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="text-red-500 mb-3">
+                        <i class="fas fa-times text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Beneficiaries</h3>
+                    <div class="text-2xl font-bold text-green-600 mb-1">45,230</div>
+                    <div class="text-sm text-green-500">+8% from last month</div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="text-red-500 mb-3">
+                        <i class="fas fa-times text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Food saved</h3>
+                    <div class="text-2xl font-bold text-green-600 mb-1">98,450 kg</div>
+                    <div class="text-sm text-gray-500">Prevented food waste</div>
+                </div>
+            </div>
+
+            <!-- Chart Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <!-- Distribution Chart -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-green-600 mb-4">Distribution by Category</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Fresh Produce</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-green-500 h-2.5 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Packaged Goods</span>
+                                <span>60%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-green-500 h-2.5 rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Dairy Products</span>
+                                <span>45%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-green-500 h-2.5 rounded-full" style="width: 45%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demographics Chart -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-green-600 mb-4">Beneficiary Demographics</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Families</span>
+                                <span>65%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-green-500 h-2.5 rounded-full" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Seniors</span>
+                                <span>25%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-green-500 h-2.5 rounded-full" style="width: 25%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Students</span>
+                                <span>10%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-green-500 h-2.5 rounded-full" style="width: 10%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sustainability Header -->
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-green-600">Sustainability Impact</h2>
+            </div>
+
+            <!-- Green Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-green-600 text-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-start">
+                        <i class="fas fa-recycle text-2xl mr-4"></i>
+                        <div>
+                            <h4 class="text-sm font-medium mb-1">Carbon Footprint Reduced</h4>
+                            <h3 class="text-2xl font-bold mb-1">125 tons</h3>
+                            <p class="text-sm opacity-80">CO2 emissions saved</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-green-600 text-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-start">
+                        <i class="fas fa-tint text-2xl mr-4"></i>
+                        <div>
+                            <h4 class="text-sm font-medium mb-1">Water Saved</h4>
+                            <h3 class="text-2xl font-bold mb-1">2.5M</h3>
+                            <p class="text-sm opacity-80">Gallons of water</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-green-600 text-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-start">
+                        <i class="fas fa-leaf text-2xl mr-4"></i>
+                        <div>
+                            <h4 class="text-sm font-medium mb-1">Packaging Recycled</h4>
+                            <h3 class="text-2xl font-bold mb-1">45,000 kg</h3>
+                            <p class="text-sm opacity-80">Materials recycled</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="flex justify-end">
+                <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center">
+                    <i class="fas fa-download mr-2"></i> Export Report
+                </button>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

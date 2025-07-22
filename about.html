@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FarmFresh</title>
+  <script src="https://cdn.tailwindcss.com "></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css " />
+</head>
+
+  <body class="bg-white text-gray-800">
+    <!-- Responsive Header -->
+  <header class="bg-white shadow-md px-4 py-3">
+  <div class="container mx-auto flex justify-between items-center">
+    <!-- Logo -->
+    <div class="flex items-center">
+      <img src="/img/logo.png" alt="Logo" class="h-10 w-auto" />
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex space-x-6 items-center">
+      <a href="./index.html" class="text-gray-700 hover:text-green-600">Home</a>
+      <a href="./about.html" class="text-gray-700 hover:text-green-600 font-medium">About Us</a>
+      <a href="./marketplace.html" class="text-gray-700 hover:text-green-600">Shop</a>
+
+      <!-- Services Dropdown -->
+      <div class="relative group">
+        <button class="text-gray-700 hover:text-green-600 flex items-center">
+          Services
+          <svg class="w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+          </svg>
+        </button>
+        <div class="absolute top-full left-0 mt-1 hidden group-hover:block bg-white shadow-md rounded-md z-10">
+          <a href="./foodBankDashbord.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Food Bank</a>
+          <a href="./farmer.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Farmers</a>
+        </div>
+      </div>
+
+      <a href="./patners.html" class="text-gray-700 hover:text-green-600">Partners</a>
+      <a href="./contact.html" class="text-gray-700 hover:text-green-600">Contact</a>
+
+      <!-- Dashboards Dropdown -->
+      <div class="relative group">
+        <button class="text-gray-700 hover:text-green-600 flex items-center">
+          Dashboards
+          <svg class="w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+          </svg>
+        </button>
+        <div class="absolute top-full left-0 mt-1 hidden group-hover:block bg-white shadow-md rounded-md z-10">
+          <a href="./signUpPage.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Consumers</a>
+          <a href="./signUpPage.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Farmers</a>
+          <a href="./signUpPage.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">FoodBank</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Auth Buttons -->
+    <div class="hidden md:flex gap-2">
+      <a href="./login.html" class="px-4 py-2 border border-gray-400 rounded hover:bg-gray-100">Login</a>
+      <a href="./rolePage.html" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">Sign Up</a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button id="menu-btn" class="md:hidden text-gray-700 focus:outline-none">
+      <i class="fas fa-bars text-xl"></i>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden mt-2 pb-3 space-y-2 hidden">
+    <a href="./index.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Home</a>
+    <a href="./about.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">About Us</a>
+    <a href="./marketplace.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Shop</a>
+    <a href="./signUpPage.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Food Bank</a>
+    <a href="./signUpPage.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Farmers</a>
+    <a href="./patners.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Partners</a>
+    <a href="./contact.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Contact</a>
+    <a href="./signUpPage.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Consumer Dashboard</a>
+    <a href="./login.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Login</a>
+    <a href="./rolePage.html" class="block px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">Sign Up</a>
+  </div>
+</header>
+    <!-- end header -->
+
+    <main class="px-6 py-12 max-w-7xl mx-auto">
+
+  <!-- Hero Section -->
+  <section class="hero text-center py-20 bg-green-50 mb-16 relative bg-cover bg-center bg-no-repeat"
+    style="background-image: url('./img/header.png');">
+    <div class="hero-text space-y-4">
+      <h1 class="text-3xl md:text-4xl font-bold text-gray-800">
+        Connecting Farmers, Consumers & Food Banks for a Sustainable Future!
+      </h1>
+      <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+        Empowering local communities through sustainable agriculture and food distribution networks.
+      </p>
+      <div class="mt-6">
+        <a href="./rolePage.html" class="inline-block px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+          Join Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Goals -->
+  <section class="mission text-center mb-16">
+    <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-10">Our Mission & Goals</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="mission-items bg-white shadow-md rounded-lg p-6 space-y-4">
+        <i class="fas fa-seedling mission-icon text-green-500 text-3xl"></i>
+        <h3 class="text-xl font-semibold">Sustainability</h3>
+        <p class="text-gray-600">
+          Promoting sustainable farming practices and reducing food waste.
+        </p>
+      </div>
+      <div class="mission-items bg-white shadow-md rounded-lg p-6 space-y-4">
+        <i class="fas fa-handshake mission-icon text-blue-500 text-3xl"></i>
+        <h3 class="text-xl font-semibold">Fair Trade</h3>
+        <p class="text-gray-600">
+          Ensuring fair prices for farmers and affordable food for everyone.
+        </p>
+      </div>
+      <div class="mission-items bg-white shadow-md rounded-lg p-6 space-y-4">
+        <i class="fas fa-heart mission-icon text-red-500 text-3xl"></i>
+        <h3 class="text-xl font-semibold">Community Support</h3>
+        <p class="text-gray-600">
+          Building stronger communities through food security initiatives.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="sec-2 text-center mb-16">
+    <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-10">How It Works</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="sec-2-items bg-white shadow-md rounded-lg p-6 space-y-4">
+        <div class="sec-2-icons text-orange-500 text-4xl mx-auto">
+          <i class="fas fa-tractor"></i>
+        </div>
+        <h3 class="text-xl font-semibold">Farmers List Produce</h3>
+        <p class="text-gray-600">
+          Local farmers list their fresh produce on our platform.
+        </p>
+      </div>
+      <div class="sec-2-items bg-white shadow-md rounded-lg p-6 space-y-4">
+        <div class="sec-2-icons text-green-500 text-4xl mx-auto">
+          <i class="fas fa-shopping-cart"></i>
+        </div>
+        <h3 class="text-xl font-semibold">Consumers Purchase</h3>
+        <p class="text-gray-600">
+          Customers buy directly from local farmers.
+        </p>
+      </div>
+      <div class="sec-2-items bg-white shadow-md rounded-lg p-6 space-y-4">
+        <div class="sec-2-icons text-blue-500 text-4xl mx-auto">
+          <i class="fas fa-hand-holding-heart"></i>
+        </div>
+        <h3 class="text-xl font-semibold">Food Banks Distribute</h3>
+        <p class="text-gray-600">
+          Excess produce goes to local food banks.
+        </p>
+      </div>
+    </div>
+    <div class="mt-8">
+      <a href="./marketplace.html" class="inline-block px-6 py-3 bg-orange-500 text-white rounded hover:bg-orange-600 transition">
+        Explore the Platform
+      </a>
+    </div>
+  </section>
+
+  <!-- Our Partners -->
+  <section class="partners text-center mb-16">
+    <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-10">Our Partners</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="partner-card bg-white shadow-md rounded-lg p-6 space-y-4 hover:shadow-lg transition">
+        <i class="fas fa-calculator calculator-icon text-blue-500 text-3xl"></i>
+        <h4 class="font-semibold">Local Co-op</h4>
+      </div>
+      <div class="partner-card bg-white shadow-md rounded-lg p-6 space-y-4 hover:shadow-lg transition">
+        <i class="fas fa-leaf leaf-icon text-green-500 text-3xl"></i>
+        <h4 class="font-semibold">Green Future</h4>
+      </div>
+      <div class="partner-card bg-white shadow-md rounded-lg p-6 space-y-4 hover:shadow-lg transition">
+        <i class="fas fa-heart heart-icon text-red-500 text-3xl"></i>
+        <h4 class="font-semibold">Community Fund</h4>
+      </div>
+      <div class="partner-card bg-white shadow-md rounded-lg p-6 space-y-4 hover:shadow-lg transition">
+        <i class="fas fa-truck truck-icon text-orange-500 text-3xl"></i>
+        <h4 class="font-semibold">Fresh Delivery</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join Our Community -->
+  <section class="join-community text-center mb-16">
+    <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">Join Our Community</h2>
+    <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-8">
+      Be part of the sustainable food revolution. Connect with local farmers, access fresh produce, and support food banks.
+    </p>
+    <div class="flex flex-col sm:flex-row justify-center gap-4 mb-8">
+      <a href="./rolePage.html" class="px-6 py-3 bg-green-600 text-white rounded hover:bg-green-700 transition">
+        Sign Up Now
+      </a>
+      <a href="./contact.html" class="px-6 py-3 border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 rounded transition">
+        Contact Us
+      </a>
+    </div>
+    <div class="flex justify-center gap-6 text-2xl text-gray-700">
+      <i class="fab fa-facebook text-blue-600 hover:text-blue-800 transition"></i>
+      <i class="fab fa-twitter text-blue-400 hover:text-blue-600 transition"></i>
+      <i class="fab fa-instagram text-pink-500 hover:text-pink-600 transition"></i>
+      <i class="fab fa-linkedin text-blue-700 hover:text-blue-800 transition"></i>
+    </div>
+  </section>
+
+</main>
+
+    <!-- Footer -->
+  <footer class="bg-white text-gray-800 py-10">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <img src="/img/logo.png" alt="Logo" class="h-10 mb-4" />
+          <p>Connecting Farmers, Consumers and Foodbanks For A Sustainable Future.</p>
+          <div class="flex gap-4 mt-4">
+            <i class="fab fa-facebook text-blue-600"></i>
+            <i class="fab fa-instagram text-purple-600"></i>
+            <i class="fab fa-linkedin text-blue-600"></i>
+            <i class="fab fa-twitter text-black"></i>
+          </div>
+        </div>
+        <div>
+          <h5 class="font-bold mb-4">Quick Links</h5>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:underline">Home</a></li>
+            <li><a href="./about.html" class="hover:underline">About Us</a></li>
+            <li><a href="./marketplace.html" class="hover:underline">Shop</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-bold mb-4">Your Role</h5>
+          <ul class="space-y-2">
+            <li><a href="./farmersDashboard.html" class="hover:underline">Farmer</a></li>
+            <li><a href="./consumerDash.html" class="hover:underline">Consumer</a></li>
+            <li><a href="./foodBankDashbord.html" class="hover:underline">Food Bank</a></li>
+            <li><a href="./donatePage.html" class="hover:underline">Donor</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-bold mb-4">Support</h5>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:underline">FAQs</a></li>
+            <li><a href="#" class="hover:underline">Privacy Policy</a></li>
+            <li><a href="./contact.html" class="hover:underline">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dialogflow Chatbot -->
+  <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+    <df-messenger
+      intent="WELCOME"
+      chat-title="Farm-Food-Hub"
+      agent-id="28d42cf5-f92b-402a-a859-076984f75379"
+      language-code="en"
+    ></df-messenger>
+
+  <script>
+  document.getElementById("menu-btn").addEventListener("click", () => {
+    const mobileMenu = document.getElementById("mobile-menu");
+    mobileMenu.classList.toggle("hidden");
+  });
+</script>
+  </body>
+</html>

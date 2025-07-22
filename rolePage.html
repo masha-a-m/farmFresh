@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Select A Role</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css " />
+</head>
+
+<body class="bg-gradient-to-br from-green-50 to-orange-50 min-h-screen">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center px-6 py-4 bg-white shadow-md">
+    <div class="logo">
+      <img src="./img/logo.png" alt="Logo" class="h-12" />
+    </div>
+    <div class="nav-links flex gap-6 text-gray-700 font-medium">
+      <a href="#" class="hover:text-green-600">Help</a>
+      <a href="contact.html" class="hover:text-green-600">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-12">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Choose your role to proceed!</h1>
+      <p class="text-gray-600 text-lg">
+        Select the role that best describes you to access relevant features and services
+      </p>
+    </div>
+
+    <!-- Role Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+      <!-- Farmer Card -->
+      <div
+        class="bg-white rounded-xl shadow-lg p-6 text-center transform transition hover:scale-105 duration-300 border border-green-100">
+        <img src="./img/Frame.png" alt="Farmers" class="mx-auto mb-4 h-16" />
+        <h2 class="text-xl font-bold text-gray-800 mb-2">Farmers</h2>
+        <p class="text-gray-600 mb-6">
+          Connect directly with consumers and food banks. Manage your product listings and deliveries efficiently.
+        </p>
+        <button class="w-full py-2 bg-green-600 text-white font-semibold rounded hover:bg-green-700 transition">
+          <a href="./signUpPage.html">Select Role</a>
+        </button>
+      </div>
+
+      <!-- Consumer Card -->
+      <div
+        class="bg-white rounded-xl shadow-lg p-6 text-center transform transition hover:scale-105 duration-300 border border-green-100">
+        <img src="./img/Frame (1).png" alt="Consumers" class="mx-auto mb-4 h-16" />
+        <h2 class="text-xl font-bold text-gray-800 mb-2">Consumers</h2>
+        <p class="text-gray-600 mb-6">
+          Browse fresh produce directly from local farmers. Order and schedule deliveries to your doorstep.
+        </p>
+        <button class="w-full py-2 bg-green-600 text-white font-semibold rounded hover:bg-green-700 transition">
+          <a href="./signUpPage.html">Select Role</a>
+        </button>
+      </div>
+
+      <!-- Food Bank Card -->
+      <div
+        class="bg-white rounded-xl shadow-lg p-6 text-center transform transition hover:scale-105 duration-300 border border-green-100">
+        <img src="./img/Frame (2).png" alt="Food Banks" class="mx-auto mb-4 h-16" />
+        <h2 class="text-xl font-bold text-gray-800 mb-2">Food Banks</h2>
+        <p class="text-gray-600 mb-6">
+          Receive donations and manage inventory. Connect with farmers for bulk produce acquisition.
+        </p>
+        <button class="w-full py-2 bg-green-600 text-white font-semibold rounded hover:bg-green-700 transition">
+          <a href="./signUpPage.html">Select Role</a>
+        </button>
+      </div>
+    </div>
+
+    <!-- Remember Checkbox -->
+    <div class="flex items-center justify-center mb-8">
+      <input type="checkbox" id="remember" class="h-5 w-5 text-green-600 rounded focus:ring-green-500" />
+      <label for="remember" class="ml-2 text-gray-700">Remember my selection next time</label>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex justify-center gap-6 mb-10">
+      <button class="py-3 px-6 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-100 transition">
+        ← <a href="index.html">Back to Home</a>
+      </button>
+      <button class="py-3 px-6 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+        <a href="about.html">Learn More →</a>
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white py-6 text-center text-gray-500 border-t">
+    &copy; 2025 FarmFresh. All rights reserved.
+  </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodFresh Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Font Awesome CDN -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100">
+  <div class="flex flex-col lg:flex-row min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-full lg:w-64 bg-green-600 text-white p-4">
+      <div class="mb-8">
+        <h2 class="text-2xl font-bold">FoodFresh </h2>
+      </div>
+      <nav>
+        <ul class="space-y-2">
+          <li class="p-3 rounded-lg bg-green-700">
+            <a href="./foodBankDashbord.html" class="flex items-center">
+              <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
+            </a>
+          </li>
+          <li class="p-3 rounded-lg hover:bg-green-700">
+            <a href="./fbProfile.html" class="flex items-center">
+              <i class="fas fa-user mr-3"></i> Profile
+            </a>
+          </li>
+          <li class="p-3 rounded-lg hover:bg-green-700">
+            <a href="./inventory.html" class="flex items-center">
+              <i class="fas fa-boxes mr-3"></i> Inventory
+            </a>
+          </li>
+          <li class="p-3 rounded-lg hover:bg-green-700">
+            <a href="./orders.html" class="flex items-center">
+              <i class="fas fa-clipboard-list mr-3"></i> Orders
+            </a>
+          </li>
+          <li class="p-3 rounded-lg hover:bg-green-700">
+            <a href="./impactpage.html" class="flex items-center">
+              <i class="fas fa-chart-bar mr-3"></i> Reports
+            </a>
+          </li>
+          <li class="p-3 rounded-lg hover:bg-green-700">
+            <a href="./settingsPages.html" class="flex items-center">
+              <i class="fas fa-cog mr-3"></i> Settings
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button class="mt-6 w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded-lg">
+        <i class="fas fa-sign-out-alt mr-2"></i> Log Out
+      </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6">
+      <!-- Summary Section -->
+      <section class="bg-white rounded-lg shadow-sm p-6 mb-6">
+        <h3 class="text-xl font-bold text-green-600">Downtown Food Bank</h3>
+        <p class="text-gray-600 mb-4">123 Main Street, City, State</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-green-50 p-4 rounded-lg">
+            <div class="text-gray-600">Total Donations</div>
+            <div class="text-2xl font-bold text-green-600">1,245</div>
+          </div>
+          <div class="bg-green-50 p-4 rounded-lg">
+            <div class="text-gray-600">Active Orders</div>
+            <div class="text-2xl font-bold text-green-600">28</div>
+          </div>
+          <div class="bg-green-50 p-4 rounded-lg">
+            <div class="text-gray-600">People Served</div>
+            <div class="text-2xl font-bold text-green-600">3,572</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Orders Section -->
+      <section class="bg-white rounded-lg shadow-sm p-6 mb-6">
+        <h4 class="text-lg font-semibold text-green-600 mb-4">Recent Orders</h4>
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Order ID</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Items</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+              <tr>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#12345</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Jan 15, 2025</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <span
+                    class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                    Pending
+                  </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">15 Items</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <button class="text-green-600 hover:text-green-800">
+                    <i class="fas fa-ellipsis-h"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Inventory & Request Section -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- Inventory Chart -->
+        <div class="bg-white rounded-lg shadow-sm p-6">
+          <h4 class="text-lg font-semibold text-green-600 mb-4">Inventory Needs</h4>
+          <div class="flex justify-center">
+            <canvas id="myPieChart" width="300" height="300"></canvas>
+          </div>
+        </div>
+
+        <!-- Request Form -->
+        <div class="bg-white rounded-lg shadow-sm p-6">
+          <h4 class="text-lg font-semibold text-green-600 mb-4">Request Surplus Produce</h4>
+          <form class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Item Type</label>
+              <select
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-400">
+                <option>Fresh Vegetables</option>
+                <option>Fruits</option>
+                <option>Dairy</option>
+                <option>Grains</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Quantity Needed</label>
+              <input type="number"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-400">
+            </div>
+            <div class="flex items-center">
+              <input type="checkbox" class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded">
+              <label class="ml-2 block text-sm text-gray-700">Mark as urgent request</label>
+            </div>
+            <button type="submit"
+              class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg">
+              Submit Request
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Impact Section -->
+      <section class="bg-white rounded-lg shadow-sm p-6">
+        <h4 class="text-lg font-semibold text-green-600 mb-4">Impact Overview</h4>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-green-50 p-4 rounded-lg">
+            <div class="text-gray-600">Meals Served</div>
+            <div class="text-2xl font-bold text-green-600">12,450</div>
+          </div>
+          <div class="bg-green-50 p-4 rounded-lg">
+            <div class="text-gray-600">Families Helped</div>
+            <div class="text-2xl font-bold text-green-600">3,210</div>
+          </div>
+          <div class="bg-green-50 p-4 rounded-lg">
+            <div class="text-gray-600">Total Weight</div>
+            <div class="text-2xl font-bold text-green-600">8,750 lbs</div>
+          </div>
+          <div class="bg-green-50 p-4 rounded-lg">
+            <div class="text-gray-600">Efficiency Rate</div>
+            <div class="text-2xl font-bold text-green-600">98%</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Initialize Pie Chart
+    const ctx = document.getElementById("myPieChart").getContext("2d");
+    const myPieChart = new Chart(ctx, {
+      type: "pie",
+      data: {
+        labels: ["Apples", "Bananas", "Oranges"],
+        datasets: [
+          {
+            label: "Fruits Needed",
+            data: [12, 19, 3],
+            backgroundColor: ["#16a34a", "#ea580c", "#dc2626"],
+            borderColor: ["#16a34a", "#ea580c", "#dc2626"],
+            borderWidth: 1,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: "top",
+          },
+        },
+      },
+    });
+  </script>
+</body>
+
+</html>

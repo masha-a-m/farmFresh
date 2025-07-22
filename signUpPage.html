@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account | FarmFresh</title>
+    <script src="https://cdn.tailwindcss.com "></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css " />
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-green-50 to-orange-50 min-h-screen">
+
+    <!-- Main Content -->
+    <div class="flex flex-col md:flex-row justify-center items-center px-4 py-12 gap-12">
+
+        <!-- Sign Up Form -->
+        <div class="w-full max-w-md glass rounded-2xl shadow-xl p-8 backdrop-blur-sm bg-white/80">
+            <div class="text-center mb-6">
+                <img src="./img/logo.png" alt="Logo" class="h-8 mx-auto mb-4" />
+                <h2 class="text-3xl font-bold text-gray-800">Create Account</h2>
+                <p class="text-gray-600 mt-2">Join our agricultural marketplace</p>
+            </div>
+
+            <form id="signup-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                    <input type="text"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                        placeholder="Enter your full name" required />
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input type="email"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                        placeholder="Enter your email" required />
+                    <p class="text-xs text-gray-500 mt-1">We'll never share your email</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Create Password</label>
+                    <input type="password"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                        placeholder="At least 8 characters" required />
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+                    <input type="password"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                        placeholder="Re-enter your password" required />
+                </div>
+
+                <div>
+                    <label for="role" class="block text-sm font-medium text-gray-700 mb-1">Select Role</label>
+                    <select id="role"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                        required>
+                        <option value="" disabled selected>Select your role</option>
+                        <option value="FARMER">Farmer</option>
+                        <option value="CONSUMER">Consumer</option>
+                        <option value="FOODBANK">Food Bank</option>
+                    </select>
+                </div>
+                <div class="flex items-start">
+                    <input type="checkbox" id="terms" class="mt-1 h-4 w-4 text-green-600 focus:ring-green-500 rounded"
+                        required />
+                    <label for="terms" class="ml-2 text-sm text-gray-700">
+                        I agree to the <a href="#" class="text-green-600 hover:underline">Terms of Service</a> and <a
+                            href="#" class="text-green-600 hover:underline">Privacy Policy</a>
+                    </label>
+                </div>
+                <button type="submit"
+                    class="w-full py-3 mt-2 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition">
+                    Register & Continue
+                </button>
+            </form>
+
+            <p class="text-center mt-6 text-sm text-gray-600">
+                Already have an account? <a href="login.html" class="text-green-600 hover:underline font-medium">Sign In</a>
+            </p>
+        </div>
+
+    </div>
+
+   
+
+
+
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-app.js ";
+        import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-auth.js ";
+          import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-firestore.js ";
+
+        const firebaseConfig = {
+                apiKey: "AIzaSyAptomrnbcvanLB99fjuaTiHolM7jwoKss",
+                authDomain: "farmfresh-ca4ba.firebaseapp.com",
+                projectId: "farmfresh-ca4ba",
+                storageBucket: "farmfresh-ca4ba.firebasestorage.app",
+                messagingSenderId: "771078255761",
+                appId: "1:771078255761:web:554669f0e0710b6b1e3b30"
+            };
+        // Initialize Firebase
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            const db = getFirestore(app); // Initialize Firestore
+
+            // Handle Sign-Up
+            // Handle form submission
+                document.getElementById("signup-form").addEventListener("submit", async function (e) {
+                    e.preventDefault();
+
+                    const email = document.querySelector("input[type='email']").value;
+                    const password = document.querySelector("input[type='password']").value;
+                    const fullName = document.querySelector("input[placeholder='Enter your full name']").value;
+                    const role = document.getElementById("role").value;
+
+                    try {
+                        // Create user with email and password
+                        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                        const user = userCredential.user;
+                        // Save user data to Firestore
+                        await setDoc(doc(db, "users", user.uid), {
+                            fullName: fullName,
+                            email: email,
+                            role: role,
+                            createdAt: new Date()
+                        });
+
+                          // Redirect based on role
+                        switch (role) {
+                            case "FARMER":
+                                window.location.href = "farmersDashboard.html";
+                                break;
+                            case "CONSUMER":
+                                window.location.href = "consumerDash.html";
+                                break;
+                            case "FOODBANK":
+                                window.location.href = "foodBankDashbord.html";
+                                break;
+                            default:
+                                window.location.href = "rolePage.html"; // fallback
+                        }
+
+
+                        alert("Registration successful!");
+                        // window.location.href = "rolePage.html"; // Redirect after success
+                    } catch (error) {
+                        alert("Error: " + error.message);
+                    }
+                });
+
+    </script>
+</body>
+
+</html>

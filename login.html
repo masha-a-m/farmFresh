@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - FarmFresh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <style>
+    .glass {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-green-50 to-orange-50 min-h-screen">
+
+  <div class="flex flex-col md:flex-row min-h-screen">
+
+    <!-- Left Side - Branding -->
+    <div class="md:w-1/2 bg-green-700 text-white p-10 flex flex-col justify-center">
+      <img src="./img/logo.png" alt="Logo" class="w-4/12 mb-6" />
+      <h1 class="text-3xl font-bold mb-4">Welcome Back</h1>
+      <p class="text-lg">Sign in to access your account and connect with the agricultural marketplace.</p>
+    </div>
+
+    <!-- Right Side - Login Form -->
+    <div class="md:w-1/2 flex items-center justify-center p-8 bg-white">
+      <div class="w-full max-w-md glass backdrop-blur-sm bg-white/70 p-8 rounded-xl shadow-lg">
+
+        <h2 class="text-2xl font-bold text-gray-800 mb-2">Welcome Back</h2>
+        <p class="text-gray-600 mb-6">Sign in to FarmFresh</p>
+
+        <!-- Login Form -->
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email or Phone Number</label>
+            <input type="email" id="email" placeholder="Enter your email or phone"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              required />
+          </div>
+
+          <div>
+            <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+            <input type="password" id="password" placeholder="Enter your password" minlength="6"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              required />
+          </div>
+
+          <!-- Remember me & Forgot Password -->
+          <div class="flex justify-between items-center">
+            <label class="flex items-center text-sm text-gray-600">
+              <input type="checkbox" id="remember-me"
+                class="mr-2 h-4 w-4 text-green-600 focus:ring-green-500 rounded" />
+              Remember me
+            </label>
+            <a href="#" class="text-green-600 hover:underline text-sm">Forgot password?</a>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="button"
+            class="w-full py-3 mt-4 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition">
+            Sign In
+          </button>
+        </form>
+
+        <!-- Sign Up Link -->
+        <p class="mt-6 text-center text-sm text-gray-600">
+          Don't have an account?
+          <a href="signUpPage.html" class="text-green-600 hover:underline font-medium">Sign Up</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+ 
+  <!-- Optional Alert Box -->
+  <div id="customAlert" style="display: none;"
+    class="fixed bottom-4 right-4 bg-green-600 text-white px-6 py-3 rounded shadow-lg z-50">
+    <span id="alertMessage"></span>
+  </div>
+
+  <!-- Firebase Login Script -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.3/firebase-app.js';
+    import { getAuth, signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.12.3/firebase-auth.js';
+    import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.3/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAptomrnbcvanLB99fjuaTiHolM7jwoKss",
+      authDomain: "farmfresh-ca4ba.firebaseapp.com",
+      projectId: "farmfresh-ca4ba",
+      appId: "1:771078255761:web:554669f0e0710b6b1e3b30"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Check for saved credentials
+    document.addEventListener('DOMContentLoaded', () => {
+      const rememberMe = localStorage.getItem('rememberMe') === 'true';
+      if (rememberMe) {
+        const savedEmail = localStorage.getItem('email');
+        const savedPassword = localStorage.getItem('password');
+        if (savedEmail && savedPassword) {
+          document.getElementById('email').value = savedEmail;
+          document.getElementById('password').value = savedPassword;
+          document.getElementById('remember-me').checked = true;
+        }
+      }
+    });
+
+    document.getElementById("login-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const rememberMe = document.getElementById("remember-me").checked;
+
+      // Save credentials if "Remember me" is checked
+      if (rememberMe) {
+        localStorage.setItem('rememberMe', 'true');
+        localStorage.setItem('email', email);
+        localStorage.setItem('password', password);
+      } else {
+        localStorage.removeItem('rememberMe');
+        localStorage.removeItem('email');
+        localStorage.removeItem('password');
+      }
+
+      signInWithEmailAndPassword(auth, email, password)
+        .then(async (userCredential) => {
+          const user = userCredential.user;
+
+          // Get user role from Firestore
+          const userDoc = await getDoc(doc(db, "users", user.uid));
+          if (userDoc.exists()) {
+            const userData = userDoc.data();
+            const userRole = userData.role || 'consumer'; // Default to consumer if role not set
+
+            document.getElementById("alertMessage").textContent = "Login successful! Redirecting to your dashboard...";
+            document.getElementById("customAlert").style.display = "block";
+
+            // Redirect based on role
+            setTimeout(() => {
+              switch (userRole.toLowerCase()) {
+                case 'farmer':
+                  window.location.href = "farmersDashboard.html";
+                  break;
+                case 'consumer':
+                  window.location.href = "consumerDash.html";
+                  break;
+                case 'foodbank':
+                  window.location.href = "foodBankDashbord.html";
+                  break;
+                case 'donor':
+                  window.location.href = "donatePage.html";
+                  break;
+                default:
+                  window.location.href = "consumerDash.html";
+              }
+            }, 1000);
+          } else {
+            // User document doesn't exist
+            throw new Error("User data not found");
+          }
+        })
+        .catch((error) => {
+          document.getElementById("alertMessage").textContent = "Error: " + error.message;
+          document.getElementById("customAlert").style.display = "block";
+          console.error("Login error:", error);
+        });
+    });
+  </script>
+
+</body>
+
+</html>

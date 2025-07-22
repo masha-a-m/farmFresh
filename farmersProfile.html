@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Farmers Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md p-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="logo flex-shrink-0">
+            <img src="/img/logo.png" alt="Logo" class="h-10" />
+        </div>
+        <div class="flex items-center gap-4 bg-green-100 px-4 py-2 rounded-full w-full sm:w-auto justify-between sm:justify-normal">
+            <img src="/img/female farmer.jpg" alt="User Avatar" class="w-8 h-8 rounded-full" />
+            <div class="text-sm">
+                <p class="font-medium" id="user-role">Farmer</p>
+                <p class="text-green-700 font-semibold" id="user-name">Maryama</p>
+            </div>
+            <img src="/img/dropu.png" alt="Dropdown" class="w-4 cursor-pointer" />
+        </div>
+    </header>
+
+    <div class="flex flex-col md:flex-row">
+        <!-- Sidebar - Hidden on mobile by default, shown with hamburger menu -->
+        <div class="md:hidden p-4">
+            <button id="sidebarToggle" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition">
+                <i class="fas fa-bars"></i> Menu
+            </button>
+        </div>
+        
+        <aside id="sidebar" class="w-full md:w-64 bg-white shadow-md p-4 h-auto md:h-screen hidden md:block">
+            <nav class="space-y-2">
+                <a href="./farmersDashboard.html"
+                    class="block px-4 py-2 hover:bg-green-50 rounded">Dashboard</a>
+                <a href="./farmersProfile.html" class="block px-4 py-2 text-green-700 font-medium bg-green-100 rounded">Profile</a>
+                <a href="./produceListings.html" class="block px-4 py-2 hover:bg-green-50 rounded">Produce Listings</a>
+                <a href="./farmersOrdersAndEarnings.html" class="block px-4 py-2 hover:bg-green-50 rounded">Orders and
+                    Earnings</a>
+                <a href="./farmersAIinsights.html" class="block px-4 py-2 hover:bg-green-50 rounded">AI Insights</a>
+                <a href="#" class="block px-4 py-2 hover:bg-green-50 rounded">Chats and Messages</a>
+                <a href="#" class="block px-4 py-2 hover:bg-green-50 rounded">Contact Food Bank</a>
+                <a href="./settingsPages.html" class="block px-4 py-2 hover:bg-green-50 rounded">Settings</a>
+                <a href="./loggedout.html" class="block px-4 py-2 text-red-600 hover:bg-red-50 rounded">Logout</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content p-4 md:p-6 flex-1">
+            <!-- Welcome Section -->
+            <div class="welcome-section mb-6 md:mb-8">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h1 class="text-xl md:text-2xl font-bold text-gray-800">Welcome, Farmer <span id="dashboard-name">Maryama</span></h1>
+                        <p class="text-gray-500 text-sm md:text-base">Last login: March 15, 2025</p>
+                    </div>
+                    <button class="edit-button p-2 rounded-full bg-green-100 text-green-600 hover:bg-green-200 transition">
+                        <img src="/img/ddy.png" alt="Edit" class="w-5 h-5" />
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-6 md:gap-8 lg:gap-20">
+                <!-- Profile Section -->
+                <div class="profile-section mb-6 md:mb-8 flex-1">
+                    <div class="bg-white shadow-md rounded-xl p-4 md:p-6">
+                        <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+                            <!-- Avatar -->
+                            <div class="profile-avatar">
+                                <img src="/img/john.png" alt="Profile" class="w-16 md:w-20 h-16 md:h-20 rounded-full border-4 border-green-200" />
+                            </div>
+            
+                            <!-- Info -->
+                            <div class="profile-info flex-1 text-center md:text-left">
+                                <h3 class="text-lg md:text-xl font-semibold text-gray-800">Farmer Maryama</h3>
+                                <p class="text-gray-600 text-sm md:text-base">Green Valley Organic Farm</p>
+                                <span
+                                    class="inline-block mt-2 px-3 py-1 text-xs font-medium bg-green-100 text-green-700 rounded-full">
+                                    Verified Farmer
+                                </span>
+                            </div>
+            
+                            <!-- Edit Button -->
+                            <div class="flex items-center mt-4 md:mt-0">
+                                <button
+                                    class="edit-profile-button px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition w-full md:w-auto">
+                                    <a href="./editProfile.html">Edit Profile</a>
+                                </button>
+                            </div>
+                        </div>
+            
+                        <!-- Stats -->
+                        <div class="stats-container grid grid-cols-3 gap-2 md:gap-4 mt-6">
+                            <div class="stat-item text-center">
+                                <div class="stat-number text-xl md:text-2xl font-bold text-gray-800">127</div>
+                                <div class="stat-label text-xs md:text-sm text-gray-500">Products</div>
+                            </div>
+                            <div class="stat-item text-center">
+                                <div class="stat-number text-xl md:text-2xl font-bold text-gray-800">1,240</div>
+                                <div class="stat-label text-xs md:text-sm text-gray-500">Orders</div>
+                            </div>
+                            <div class="stat-item text-center">
+                                <div class="stat-number text-xl md:text-2xl font-bold text-gray-800">4.8</div>
+                                <div class="stat-label text-xs md:text-sm text-gray-500">Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- Products Section -->
+                <div class="products-section mb-6 mr-10 mt-4 md:mb-8 flex-1">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+                        <h2 class="text-lg md:text-xl font-semibold text-gray-800">My Products</h2>
+                        <button
+                            class="add-product-button flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition w-full sm:w-auto">
+                            <img src="/img/add.png" alt="Add" class="w-5 h-5" />
+                            <span>Add Product</span>
+                        </button>
+                    </div>
+            
+                    <!-- Product List -->
+                    <div class="product-list space-y-4">
+                        <div
+                            class="product-item bg-white shadow rounded-lg p-4 flex flex-col sm:flex-row items-center justify-between">
+                            <div class="flex items-center gap-4 mb-4 sm:mb-0">
+                                <div class="product-icon">
+                                    <img src="/img/du.png" alt="Carrots" class="w-10 h-10" />
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-name font-semibold">Organic Carrots</div>
+                                    <div class="product-price text-green-600 font-medium">₦2.99/lb</div>
+                                    <div class="product-status text-xs text-green-500">In Stock</div>
+                                </div>
+                            </div>
+                            <div class="product-actions flex gap-2">
+                                <button class="product-action-button p-2 bg-blue-100 text-blue-600 rounded hover:bg-blue-200">
+                                    <img src="/img/tt.png" alt="Edit" class="w-4 h-4" />
+                                </button>
+                                <button class="product-action-button p-2 bg-red-100 text-red-600 rounded hover:bg-red-200">
+                                    <img src="/img/bdel.png" alt="Delete" class="w-4 h-4" />
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Settings Section -->
+            <div class="settings-section bg-white shadow-md rounded-xl p-4 md:p-6 mt-6">
+                <h2 class="text-lg md:text-xl font-semibold text-gray-800 mb-4">Settings</h2>
+        
+                <!-- Notification Preferences -->
+                <div class="settings-group mb-6">
+                    <h3 class="text-md md:text-lg font-medium text-gray-700 mb-3">Notification Preferences</h3>
+                    <div class="settings-item bg-gray-50 p-4 rounded-lg border border-gray-200">
+                        <h4 class="font-medium text-gray-800">Order Notifications</h4>
+                        <p class="text-sm text-gray-500">Receive notifications for new orders</p>
+                    </div>
+                    <div class="settings-item bg-gray-50 p-4 rounded-lg border border-gray-200 mt-3">
+                        <h4 class="font-medium text-gray-800">Marketing Updates</h4>
+                        <p class="text-sm text-gray-500">Receive updates about promotions</p>
+                    </div>
+                </div>
+        
+                <!-- Language Preferences -->
+                <div class="settings-group">
+                    <h3 class="text-md md:text-lg font-medium text-gray-700 mb-3">Language Preferences</h3>
+                    <div class="settings-item bg-gray-50 p-4 rounded-lg border border-gray-200">
+                        <select
+                            class="language-dropdown w-full p-2 border border-gray-300 rounded focus:ring-green-500 focus:border-green-500">
+                            <option value="en-us">English (US)</option>
+                            <option value="es">Spanish</option>
+                            <option value="fr">French</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-lg p-6 w-full max-w-md">
+            <h3 class="text-xl font-bold mb-4">Edit Profile</h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Full Name</label>
+                    <input type="text" id="newName" class="w-full px-3 py-2 border rounded" placeholder="Enter your name" />
+                </div>
+                <div class="flex justify-end gap-2">
+                    <button onclick="closeModal()" class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded">Cancel</button>
+                    <button onclick="saveProfile()"
+                        class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const nameDisplay = document.getElementById("user-name");
+        const dashboardName = document.getElementById("dashboard-name");
+        const editProfileModal = document.getElementById("editProfileModal");
+        const newNameInput = document.getElementById("newName");
+        const sidebar = document.getElementById("sidebar");
+        const sidebarToggle = document.getElementById("sidebarToggle");
+
+        // Load name from localStorage or default
+        const savedName = localStorage.getItem("farmerName") || "Maryama";
+
+        nameDisplay.textContent = savedName;
+        dashboardName.textContent = savedName;
+
+        document.getElementById("editProfileBtn").addEventListener("click", () => {
+            newNameInput.value = savedName;
+            editProfileModal.classList.remove("hidden");
+        });
+
+        // Toggle sidebar on mobile
+        sidebarToggle.addEventListener("click", () => {
+            sidebar.classList.toggle("hidden");
+        });
+
+        function closeModal() {
+            editProfileModal.classList.add("hidden");
+        }
+
+        function saveProfile() {
+            const newName = newNameInput.value.trim();
+            if (newName === "") {
+                alert("Please enter a valid name");
+                return;
+            }
+
+            // Update UI
+            nameDisplay.textContent = newName;
+            dashboardName.textContent = newName;
+
+            // Save to localStorage
+            localStorage.setItem("farmerName", newName);
+            closeModal();
+        }
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', (event) => {
+            if (window.innerWidth < 768 && !sidebar.contains(event.target) && event.target !== sidebarToggle) {
+                sidebar.classList.add('hidden');
+            }
+        });
+    </script>
+
+</body>
+
+</html>

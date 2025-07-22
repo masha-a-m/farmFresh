@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Our Marketplace</title>
+  <script src="https://cdn.tailwindcss.com "></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css " />
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- Marketplace Section -->
+  <section class="marketplace py-10">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+        <h2 class="text-2xl font-bold mb-4 md:mb-0">Marketplace</h2>
+        <div class="flex flex-wrap gap-3">
+          <button class="px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition">All</button>
+          <button
+            class="px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition">Fruits</button>
+          <button
+            class="px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition">Vegetables</button>
+          <button
+            class="px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition">Grains</button>
+          <button
+            class="px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition">Dairy</button>
+        </div>
+      </div>
+
+      <!-- Search and Sort -->
+      <div class="flex flex-col sm:flex-row gap-4 mb-8">
+        <div class="relative flex-1">
+          <input type="text" placeholder="Search for products..."
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" />
+          <i class="fas fa-search absolute right-3 top-2.5 text-gray-500"></i>
+        </div>
+        <div class="flex gap-3">
+          <select class="px-4 py-2 border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-green-500">
+            <option>Sort by</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Popularity</option>
+          </select>
+          <button class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+            <i class="fas fa-filter mr-2"></i> Filter
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <!-- Product Card 1 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden transition hover:shadow-lg">
+          <img src="./img/veges.png" alt="Product Image" class="w-full h-40 object-cover" />
+          <div class="p-4">
+            <h3 class="text-lg font-semibold mb-1">Organic Carrots</h3>
+            <p class="text-sm text-gray-600 mb-2">Fresh farm-raised carrots</p>
+            <div class="flex justify-between items-center">
+              <span class="text-green-600 font-bold">₦2.99/kg</span>
+              <button class="px-3 py-1 bg-green-600 text-white text-sm rounded hover:bg-green-700 transition">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Card 2 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden transition hover:shadow-lg">
+          <img src="./img/apples.jpg" alt="Product Image" class="w-full h-40 object-cover" />
+          <div class="p-4">
+            <h3 class="text-lg font-semibold mb-1">Fresh Apples</h3>
+            <p class="text-sm text-gray-600 mb-2">Local and exotic fruits</p>
+            <div class="flex justify-between items-center">
+              <span class="text-green-600 font-bold">₦6.99/kg</span>
+              <button class="px-3 py-1 bg-green-600 text-white text-sm rounded hover:bg-green-700 transition">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Card 3 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden transition hover:shadow-lg">
+          <img src="./img/grains.png" alt="Product Image" class="w-full h-40 object-cover" />
+          <div class="p-4">
+            <h3 class="text-lg font-semibold mb-1">Organic Rice</h3>
+            <p class="text-sm text-gray-600 mb-2">Organic grains and cereals</p>
+            <div class="flex justify-between items-center">
+              <span class="text-green-600 font-bold">₦3.99/kg</span>
+              <button class="px-3 py-1 bg-green-600 text-white text-sm rounded hover:bg-green-700 transition">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Card 4 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden transition hover:shadow-lg">
+          <img src="./img/dairty.jpeg" alt="Product Image" class="w-full h-40 object-cover" />
+          <div class="p-4">
+            <h3 class="text-lg font-semibold mb-1">Milk</h3>
+            <p class="text-sm text-gray-600 mb-2">Fresh dairy products</p>
+            <div class="flex justify-between items-center">
+              <span class="text-green-600 font-bold">₦1.99/liter</span>
+              <button class="px-3 py-1 bg-green-600 text-white text-sm rounded hover:bg-green-700 transition">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Categories Section -->
+<section class="py-10 bg-white">
+  <div class="container mx-auto px-4">
+    <h2 class="text-2xl md:text-3xl font-bold text-center mb-8">Browse by Category</h2>
+    
+    <!-- Category Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
+      
+      <!-- Fruits -->
+      <div class="bg-green-50 shadow-md rounded-lg p-6 hover:shadow-lg transition">
+        <img src="./img/tubers1.jpg" alt="Fruits" class="mx-auto h-16 w-16 object-contain mb-4">
+        <h3 class="text-lg font-semibold mb-2">Roots & Tubers</h3>
+        <a href="./rootsTubers.html" class="inline-block px-4 py-2 bg-green-600 text-white text-sm rounded hover:bg-green-700 transition">
+          See More →
+        </a>
+      </div>
+
+      <!-- Vegetables -->
+      <div class="bg-green-50 shadow-md rounded-lg p-6 hover:shadow-lg transition">
+        <img src="./img/veges.png" alt="Vegetables" class="mx-auto h-16 w-16 object-contain mb-4">
+        <h3 class="text-lg font-semibold mb-2">Vegetables</h3>
+        <a href="./vegetables.html" class="inline-block px-4 py-2 bg-green-600 text-white text-sm rounded hover:bg-green-700 transition">
+          See More →
+        </a>
+      </div>
+
+      <!-- Grains -->
+      <div class="bg-green-50 shadow-md rounded-lg p-6 hover:shadow-lg transition">
+        <img src="./img/grains.png" alt="Grains" class="mx-auto h-16 w-16 object-contain mb-4">
+        <h3 class="text-lg font-semibold mb-2">Grains</h3>
+        <a href="./grains.html" class="inline-block px-4 py-2 bg-green-600 text-white text-sm rounded hover:bg-green-700 transition">
+          See More →
+        </a>
+      </div>
+
+      <!-- Dairy -->
+      <div class="bg-green-50 shadow-md rounded-lg p-6 hover:shadow-lg transition">
+        <img src="./img/dairty.jpeg" alt="Dairy" class="mx-auto h-16 w-16 object-contain mb-4">
+        <h3 class="text-lg font-semibold mb-2">Dairy</h3>
+        <a href="./dairyProducts.html" class="inline-block px-4 py-2 bg-green-600 text-white text-sm rounded hover:bg-green-700 transition">
+          See More →
+        </a>
+      </div>
+
+      <!-- Poultry -->
+      <div class="bg-green-50 shadow-md rounded-lg p-6 hover:shadow-lg transition">
+        <img src="./img/poutry.png" alt="Poultry" class="mx-auto h-16 w-16 object-contain mb-4">
+        <h3 class="text-lg font-semibold mb-2">Poultry</h3>
+        <a href="./poultry.html" class="inline-block px-4 py-2 bg-green-600 text-white text-sm rounded hover:bg-green-700 transition">
+          See More →
+        </a>
+      </div>
+
+      <!-- Livestock -->
+      <div class="bg-green-50 shadow-md rounded-lg p-6 hover:shadow-lg transition">
+        <img src="./img/div (4).png" alt="Livestock" class="mx-auto h-16 w-16 object-contain mb-4">
+        <h3 class="text-lg font-semibold mb-2">Livestock</h3>
+        <a href="./livestock.html" class="inline-block px-4 py-2 bg-green-600 text-white text-sm rounded hover:bg-green-700 transition">
+          See More →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+      <!-- View More Button -->
+      <div class="text-center mt-8">
+        <button class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+          View More Products
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+   <!-- Footer -->
+  <footer class="bg-white text-gray-800 py-10">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <img src="/img/logo.png" alt="Logo" class="h-10 mb-4" />
+          <p>Connecting Farmers, Consumers and Foodbanks For A Sustainable Future.</p>
+          <div class="flex gap-4 mt-4">
+            <i class="fab fa-facebook text-blue-600"></i>
+            <i class="fab fa-instagram text-purple-600"></i>
+            <i class="fab fa-linkedin text-blue-600"></i>
+            <i class="fab fa-twitter text-black"></i>
+          </div>
+        </div>
+        <div>
+          <h5 class="font-bold mb-4">Quick Links</h5>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:underline">Home</a></li>
+            <li><a href="./about.html" class="hover:underline">About Us</a></li>
+            <li><a href="./marketplace.html" class="hover:underline">Shop</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-bold mb-4">Your Role</h5>
+          <ul class="space-y-2">
+            <li><a href="./farmersDashboard.html" class="hover:underline">Farmer</a></li>
+            <li><a href="./consumerDash.html" class="hover:underline">Consumer</a></li>
+            <li><a href="./foodBankDashbord.html" class="hover:underline">Food Bank</a></li>
+            <li><a href="./donatePage.html" class="hover:underline">Donor</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-bold mb-4">Support</h5>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:underline">FAQs</a></li>
+            <li><a href="#" class="hover:underline">Privacy Policy</a></li>
+            <li><a href="./contact.html" class="hover:underline">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

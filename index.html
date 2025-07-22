@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FarmFresh</title>
+  <script src="https://cdn.tailwindcss.com "></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css " />
+</head>
+
+<body class="bg-white text-gray-800">
+
+  <!-- Navigation -->
+  <header class="bg-white shadow px-4 py-6">
+    <div class="container mx-auto flex justify-between items-center">
+      <!-- Logo -->
+      <div class="flex items-center">
+        <img src="/img/logo.png" alt="Logo" class="h-10 w-auto" />
+        <a href="#" class="font-bold text-xl ml-2"></a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex space-x-6 items-center">
+        <a href="./index.html" class="text-gray-700 hover:text-green-600">Home</a>
+        <a href="./about.html" class="text-gray-700 hover:text-green-600">About Us</a>
+        <a href="./products.html" class="text-gray-700 hover:text-green-600">Shop</a>
+
+        <!-- Services Dropdown -->
+        <div class="relative group">
+          <button class="text-gray-700 hover:text-green-600 flex items-center">
+            Services
+            <svg class="w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                clip-rule="evenodd"></path>
+            </svg>
+          </button>
+          <div class="absolute top-full left-0 mt-1 hidden group-hover:block bg-white shadow-md rounded-md z-10">
+            <a href="./foodBankDashbord.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Food Bank</a>
+            <a href="./farmer.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Farmers</a>
+          </div>
+        </div>
+
+        <a href="./patners.html" class="text-gray-700 hover:text-green-600">Partners</a>
+        <a href="./contact.html" class="text-gray-700 hover:text-green-600">Contact</a>
+
+        <!-- Dashboards Dropdown -->
+        <div class="relative group">
+          <button class="text-gray-700 hover:text-green-600 flex items-center">
+            Dashboards
+            <svg class="w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                clip-rule="evenodd"></path>
+            </svg>
+          </button>
+          <div class="absolute top-full left-0 mt-1 hidden group-hover:block bg-white shadow-md rounded-md z-10">
+            <a href="./consumerDash.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Consumers</a>
+            <a href="./farmersDashboard.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Farmers</a>
+            <a href="./foodBankDashbord.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">FoodBank</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Auth Buttons -->
+      <div class="hidden md:flex gap-2">
+        <a href="./login.html"
+          class="btn btn-outline-dark px-4 py-2 border border-gray-400 rounded hover:bg-gray-100">Login</a>
+        <a href="./rolePage.html"
+          class="btn btn-success px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">Sign Up</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden text-gray-700 focus:outline-none">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden mt-2 pb-3 space-y-2">
+      <a href="./index.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Home</a>
+      <a href="./about.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">About Us</a>
+      <a href="./products.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Shop</a>
+      <a href="./foodBankDashbord.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Food Bank</a>
+      <a href="./farmer.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Farmers</a>
+      <a href="./patners.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Partners</a>
+      <a href="./contact.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Contact</a>
+      <a href="./consumerDash.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Consumer Dashboard</a>
+      <a href="./login.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Login</a>
+      <a href="./rolePage.html" class="block px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">Sign Up</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="cover-section text-center py-20 bg-green-50 relative bg-cover bg-center bg-no-repeat"
+    style="background-image: url('./img/Rectangle\ 114.png');">
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+    <div class="relative z-10 text-white">
+      <h1 class="text-3xl md:text-5xl font-bold mb-4">Connecting Farmers, Consumers</h1>
+      <h1 class="text-3xl md:text-5xl font-bold mb-6">& Foodbanks For A Sustainable Future!</h1>
+      <p class="text-lg mb-2">Empowering Local Agriculture, Supporting Communities And</p>
+      <p class="text-lg mb-8">Reducing Food Wastage Through Innovative Connections.</p>
+      <div class="flex justify-center gap-4">
+        <a href="./rolePage.html" class="px-6 py-3 bg-green-600 text-white rounded hover:bg-green-700">Get Started</a>
+        <a href="./marketplace.html"
+          class="px-6 py-3 bg-white text-green-600 border border-green-600 rounded hover:bg-green-50">Explore
+          Marketplace</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Features -->
+  <section id="features" class="py-20 bg-orange-100">
+    <div class="text-center mb-10">
+      <h2 class="text-2xl md:text-3xl font-bold">Key Features</h2>
+    </div>
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="card p-4 bg-white shadow rounded text-left">
+          <div class="text-green-500 text-3xl mb-2"><i class="fas fa-handshake"></i></div>
+          <h5 class="font-bold mb-2">Direct Farmer-To-Consumer Sales</h5>
+          <p>Connect Directly With Local Farmers For Fresh Produce.</p>
+        </div>
+        <div class="card p-4 bg-white shadow rounded text-left">
+          <div class="text-orange-500 text-3xl mb-2"><i class="fas fa-heart"></i></div>
+          <h5 class="font-bold mb-2">Food Bank Surplus Matching</h5>
+          <p>Efficiently Distribute Surplus To Those In Need.</p>
+        </div>
+        <div class="card p-4 bg-white shadow rounded text-left">
+          <div class="text-green-500 text-3xl mb-2"><i class="fas fa-brain"></i></div>
+          <h5 class="font-bold mb-2">AI Insights</h5>
+          <p>Smart recommendations and market analysis.</p>
+        </div>
+        <div class="card p-4 bg-white shadow rounded text-left">
+          <div class="text-orange-500 text-3xl mb-2"><i class="fas fa-shield-alt"></i></div>
+          <h5 class="font-bold mb-2">Secure Online Shopping</h5>
+          <p>Safe and secure transactions platform.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="py-20">
+    <div class="text-center mb-10">
+      <h2 class="text-2xl md:text-3xl font-bold">How It Works</h2>
+    </div>
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div class="p-6 border rounded shadow">
+          <div class="rounded-full bg-orange-500 text-white w-10 h-10 flex items-center justify-center mx-auto mb-4">1
+          </div>
+          <h5 class="font-bold mb-2">Sign Up</h5>
+          <p>Create Your Account As A Farmer, Consumer Or Food Bank.</p>
+        </div>
+        <div class="p-6 border rounded shadow">
+          <div class="rounded-full bg-orange-500 text-white w-10 h-10 flex items-center justify-center mx-auto mb-4">2
+          </div>
+          <h5 class="font-bold mb-2">Browse & Order</h5>
+          <p>Explore products and place your orders.</p>
+        </div>
+        <div class="p-6 border rounded shadow">
+          <div class="rounded-full bg-orange-500 text-white w-10 h-10 flex items-center justify-center mx-auto mb-4">3
+          </div>
+          <h5 class="font-bold mb-2">Connect & Trade</h5>
+          <p>Interact With Farmers And Complete Transactions.</p>
+        </div>
+        <div class="p-6 border rounded shadow">
+          <div class="rounded-full bg-orange-500 text-white w-10 h-10 flex items-center justify-center mx-auto mb-4">4
+          </div>
+          <h5 class="font-bold mb-2">Receive & Deliver</h5>
+          <p>Get Your Products Or Coordinate Donations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Products -->
+  <section id="products" class="py-10 bg-orange-100">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col items-center mb-8">
+        <h2 class="text-2xl font-bold mb-4">Popular Products</h2>
+        <button class="px-4 py-2 bg-white text-gray-800 border border-gray-300 rounded hover:bg-gray-100">See More
+          →</button>
+      </div>
+  
+      <!-- Centered Grid with 4 Cards -->
+      <div class="flex justify-center">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div class="card p-4 rounded text-center max-w-xs">
+            <img src="./img/div (4).png" class="mx-auto" alt="Livestock" />
+            <h5 class="font-bold mt-2">Livestock</h5>
+            <p>Fresh Farm-Raised Livestock.</p>
+          </div>
+          <div class="card p-4 rounded text-center max-w-xs">
+            <img src="./img/poutry.png" class="mx-auto" alt="Poultry" />
+            <h5 class="font-bold mt-2">Poultry</h5>
+            <p>Free-Range Poultry Products.</p>
+          </div>
+          <div class="card p-4 rounded text-center max-w-xs">
+            <img src="./img/grains.png" class="mx-auto" alt="Grains" />
+            <h5 class="font-bold mt-2">Grains</h5>
+            <p>Organic Grains And Cereals.</p>
+          </div>
+          <div class="card p-4 rounded text-center max-w-xs">
+            <img src="./img/veges.png" class="mx-auto" alt="Vegetables" />
+            <h5 class="font-bold mt-2">Vegetables</h5>
+            <p>Fresh Seasonal Vegetables.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join Our Community -->
+  <section class="py-10 bg-gray-900 text-white text-center">
+    <h2 class="text-2xl md:text-3xl font-bold mb-4">Join Our Community Today!</h2>
+    <p class="mb-6">Be Part Of Sustainable Food Movement. Connect, Sell And Make A Difference.</p>
+    <div class="flex justify-center gap-4">
+      <a href="./rolePage.html" class="px-6 py-3 bg-green-600 rounded hover:bg-green-700">Sign Up</a>
+      <a href="./marketplace.html" class="px-6 py-3 bg-orange-500 rounded hover:bg-orange-600">Explore Shop</a>
+      <a href="./donatePage.html" class="px-6 py-3 bg-white text-black rounded hover:bg-gray-100">Donate Surplus</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white text-gray-800 py-10">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <img src="/img/logo.png" alt="Logo" class="h-10 mb-4" />
+          <p>Connecting Farmers, Consumers and Foodbanks For A Sustainable Future.</p>
+          <div class="flex gap-4 mt-4">
+            <i class="fab fa-facebook text-blue-600"></i>
+            <i class="fab fa-instagram text-purple-600"></i>
+            <i class="fab fa-linkedin text-blue-600"></i>
+            <i class="fab fa-twitter text-black"></i>
+          </div>
+        </div>
+        <div>
+          <h5 class="font-bold mb-4">Quick Links</h5>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:underline">Home</a></li>
+            <li><a href="./about.html" class="hover:underline">About Us</a></li>
+            <li><a href="./marketplace.html" class="hover:underline">Shop</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-bold mb-4">Your Role</h5>
+          <ul class="space-y-2">
+            <li><a href="./farmersDashboard.html" class="hover:underline">Farmer</a></li>
+            <li><a href="./consumerDash.html" class="hover:underline">Consumer</a></li>
+            <li><a href="./foodBankDashbord.html" class="hover:underline">Food Bank</a></li>
+            <li><a href="./donatePage.html" class="hover:underline">Donor</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-bold mb-4">Support</h5>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:underline">FAQs</a></li>
+            <li><a href="#" class="hover:underline">Privacy Policy</a></li>
+            <li><a href="./contact.html" class="hover:underline">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dialogflow Chatbot -->
+  <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+  <df-messenger intent="WELCOME" chat-title="Farm-Food-Hub" agent-id="28d42cf5-f92b-402a-a859-076984f75379"
+    language-code="en"></df-messenger>
+
+  <!-- Mobile Menu Toggle -->
+  <script>
+    document.getElementById("menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+  </script>
+
+</body>
+
+</html>

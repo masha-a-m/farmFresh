@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orders & Earnings</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-white shadow-md p-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+    <div class="logo flex-shrink-0">
+      <img src="/img/logo.png" alt="Logo" class="h-10" />
+    </div>
+    <div
+      class="flex items-center gap-4 bg-green-100 px-4 py-2 rounded-full w-full sm:w-auto justify-between sm:justify-normal">
+      <img src="/img/female farmer.jpg" alt="User Avatar" class="w-8 h-8 rounded-full" />
+      <div class="text-sm">
+        <p class="font-medium">Farmer</p>
+        <p class="text-green-700 font-semibold">Maryama</p>
+      </div>
+      <img src="/img/dropu.png" alt="Dropdown" class="w-4 cursor-pointer" />
+    </div>
+  </header>
+
+  <div class="flex flex-col md:flex-row">
+    <!-- Sidebar - Hidden on mobile by default, shown with hamburger menu -->
+    <div class="md:hidden p-4">
+      <button id="sidebarToggle" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition">
+        <i class="fas fa-bars"></i> Menu
+      </button>
+    </div>
+
+    <aside id="sidebar" class="w-full md:w-64 bg-white shadow-md p-4 h-auto md:h-screen hidden md:block">
+      <nav class="space-y-2">
+        <a href="./farmersDashboard.html" class="block px-4 py-2 hover:bg-green-50 rounded">Dashboard</a>
+        <a href="./farmersProfile.html" class="block px-4 py-2 hover:bg-green-50 rounded">Profile</a>
+        <a href="./produceListings.html" class="block px-4 py-2 hover:bg-green-50 rounded">Produce Listings</a>
+        <a href="./farmersOrdersAndEarnings.html"
+          class="block px-4 py-2 text-green-700 font-medium bg-green-100 rounded">Orders and Earnings</a>
+        <a href="./farmersAIinsights.html" class="block px-4 py-2 hover:bg-green-50 rounded">AI Insights</a>
+        <a href="#" class="block px-4 py-2 hover:bg-green-50 rounded">Chats and Messages</a>
+        <a href="#" class="block px-4 py-2 hover:bg-green-50 rounded">Contact Food Bank</a>
+        <a href="./settingsPages.html" class="block px-4 py-2 hover:bg-green-50 rounded">Settings</a>
+        <a href="./loggedout.html" class="block px-4 py-2 text-red-600 hover:bg-red-50 rounded">Logout</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-4 md:p-6">
+      <h2 class="text-xl md:text-2xl font-bold mb-4 md:mb-6">Welcome, Farmer Maryama</h2>
+      <p class="text-gray-500 mb-6 md:mb-8">Last login: March 15, 2024</p>
+
+      <!-- Filter Buttons -->
+      <div class="filters flex flex-wrap gap-2 md:gap-3 mb-4 md:mb-6">
+        <button onclick="filterOrders('all')"
+          class="px-3 py-1 md:px-4 md:py-2 bg-orange-100 text-orange-700 rounded hover:bg-orange-200 transition text-sm md:text-base">
+          All Orders
+        </button>
+        <button onclick="filterOrders('completed')"
+          class="px-3 py-1 md:px-4 md:py-2 bg-green-100 text-green-700 rounded hover:bg-green-200 transition text-sm md:text-base">
+          Completed
+        </button>
+        <button onclick="filterOrders('processing')"
+          class="px-3 py-1 md:px-4 md:py-2 bg-blue-100 text-blue-700 rounded hover:bg-blue-200 transition text-sm md:text-base">
+          Processing
+        </button>
+        <button onclick="filterOrders('shipped')"
+          class="px-3 py-1 md:px-4 md:py-2 bg-yellow-100 text-yellow-700 rounded hover:bg-yellow-200 transition text-sm md:text-base">
+          Shipped
+        </button>
+      </div>
+
+      <!-- Add Order Form -->
+      <div class="mb-6">
+        <h3 class="text-md md:text-lg font-bold text-green-600 mb-3 md:mb-4">Add Customer Order Below:</h3>
+        <form id="orderForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+          <input type="text" id="orderId"
+            class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+            placeholder="Order ID" required />
+          <input type="text" id="customer"
+            class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+            placeholder="Customer Details" required />
+          <input type="text" id="product"
+            class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+            placeholder="Product" required />
+          <input type="number" id="quantity"
+            class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+            placeholder="Quantity" required />
+          <select id="status"
+            class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+            required>
+            <option value="" disabled selected>Select Status</option>
+            <option value="completed">Completed</option>
+            <option value="processing">Processing</option>
+            <option value="shipped">Shipped</option>
+          </select>
+          <input type="date" id="date"
+            class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+            required />
+          <button type="submit"
+            class="sm:col-span-2 lg:col-span-3 w-full px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">
+            Add Order
+          </button>
+        </form>
+      </div>
+
+      <!-- Orders Table -->
+      <div class="bg-white shadow rounded-lg overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-3 py-2 md:px-6 md:py-3 text-left text-xs md:text-sm font-semibold text-gray-700">Order ID
+              </th>
+              <th class="px-3 py-2 md:px-6 md:py-3 text-left text-xs md:text-sm font-semibold text-gray-700">Customer
+              </th>
+              <th
+                class="px-3 py-2 md:px-6 md:py-3 text-left text-xs md:text-sm font-semibold text-gray-700 hidden sm:table-cell">
+                Product</th>
+              <th class="px-3 py-2 md:px-6 md:py-3 text-left text-xs md:text-sm font-semibold text-gray-700">Qty</th>
+              <th class="px-3 py-2 md:px-6 md:py-3 text-left text-xs md:text-sm font-semibold text-gray-700">Status</th>
+              <th
+                class="px-3 py-2 md:px-6 md:py-3 text-left text-xs md:text-sm font-semibold text-gray-700 hidden md:table-cell">
+                Date</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-gray-200">
+            <!-- Orders will be inserted here dynamically -->
+            <tr>
+              <td colspan="6" class="text-center py-4 text-gray-500">No orders found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const sidebarToggle = document.getElementById("sidebarToggle");
+
+    // Toggle sidebar on mobile
+    sidebarToggle.addEventListener("click", () => {
+      sidebar.classList.toggle("hidden");
+    });
+
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('click', (event) => {
+      if (window.innerWidth < 768 && !sidebar.contains(event.target) && event.target !== sidebarToggle) {
+        sidebar.classList.add('hidden');
+      }
+    });
+
+    let orders = [];
+    const tableBody = document.getElementById("tableBody");
+    const orderForm = document.getElementById("orderForm");
+
+    function renderTable(data = orders) {
+      tableBody.innerHTML = "";
+      if (data.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="6" class="text-center py-4 text-gray-500">No orders found</td>
+          </tr>
+        `;
+        return;
+      }
+
+      data.forEach((order) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td class="px-3 py-2 md:px-6 md:py-4 whitespace-nowrap">${order.orderId}</td>
+          <td class="px-3 py-2 md:px-6 md:py-4 whitespace-nowrap">${order.customer}</td>
+          <td class="px-3 py-2 md:px-6 md:py-4 whitespace-nowrap hidden sm:table-cell">${order.product}</td>
+          <td class="px-3 py-2 md:px-6 md:py-4 whitespace-nowrap">${order.quantity}</td>
+          <td class="px-3 py-2 md:px-6 md:py-4 whitespace-nowrap font-medium ${order.status === "completed" ? "text-green-600" :
+            order.status === "processing" ? "text-blue-600" :
+              "text-yellow-600"
+          }">${order.status.charAt(0).toUpperCase() + order.status.slice(1)}</td>
+          <td class="px-3 py-2 md:px-6 md:py-4 whitespace-nowrap hidden md:table-cell">${order.date}</td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    orderForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const newOrder = {
+        orderId: document.getElementById("orderId").value,
+        customer: document.getElementById("customer").value,
+        product: document.getElementById("product").value,
+        quantity: document.getElementById("quantity").value,
+        status: document.getElementById("status").value,
+        date: document.getElementById("date").value,
+      };
+      orders.push(newOrder);
+      renderTable();
+      orderForm.reset();
+    });
+
+    function filterOrders(status) {
+      if (status === "all") {
+        renderTable();
+      } else {
+        const filtered = orders.filter((order) => order.status === status);
+        renderTable(filtered);
+      }
+    }
+  </script>
+
+</body>
+
+</html>

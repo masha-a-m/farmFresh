@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Insights - Weather</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-white shadow-md p-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+    <div class="logo flex-shrink-0">
+      <img src="/img/logo.png" alt="Logo" class="h-10" />
+    </div>
+    <div
+      class="flex items-center gap-4 bg-green-100 px-4 py-2 rounded-full w-full sm:w-auto justify-between sm:justify-normal">
+      <img src="/img/female farmer.png" alt="User Avatar" class="w-8 h-8 rounded-full" />
+      <div class="text-sm">
+        <p class="font-medium">Farmer</p>
+        <p class="text-green-700 font-semibold">Maryama</p>
+      </div>
+      <img src="/img/dropu.png" alt="Dropdown" class="w-4 cursor-pointer" />
+    </div>
+  </header>
+
+  <div class="flex flex-col md:flex-row">
+    <!-- Sidebar - Hidden on mobile by default, shown with hamburger menu -->
+    <div class="md:hidden p-4">
+      <button id="sidebarToggle" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition">
+        <i class="fas fa-bars"></i> Menu
+      </button>
+    </div>
+
+    <aside id="sidebar" class="w-full md:w-64 bg-white shadow-md p-4 h-auto md:h-screen hidden md:block">
+      <nav class="space-y-2">
+        <a href="./farmersDashboard.html" class="block px-4 py-2 hover:bg-green-50 rounded">Dashboard</a>
+        <a href="./farmersProfile.html" class="block px-4 py-2 hover:bg-green-50 rounded">Profile</a>
+        <a href="./produceListings.html" class="block px-4 py-2 hover:bg-green-50 rounded">Produce Listings</a>
+        <a href="./farmersOrdersAndEarnings.html" class="block px-4 py-2 hover:bg-green-50 rounded">Orders and
+          Earnings</a>
+        <a href="./farmersAIinsights.html" class="block px-4 py-2 text-green-700 font-medium bg-green-100 rounded">AI
+          Insights</a>
+        <a href="#" class="block px-4 py-2 hover:bg-green-50 rounded">Chats and Messages</a>
+        <a href="#" class="block px-4 py-2 hover:bg-green-50 rounded">Contact Food Bank</a>
+        <a href="./settingsPages.html" class="block px-4 py-2 hover:bg-green-50 rounded">Settings</a>
+        <a href="./loggedout.html" class="block px-4 py-2 text-red-600 hover:bg-red-50 rounded">Logout</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-4 md:p-6">
+      <!-- Weather Insights Section -->
+      <section class="bg-white shadow-md rounded-lg p-4 md:p-6 mb-6">
+        <h2 class="text-lg md:text-xl font-semibold mb-4">Weather Insights</h2>
+        <form id="search-form" class="flex flex-col sm:flex-row gap-3 md:gap-4 mb-4 md:mb-6">
+          <input type="text" id="city-input" placeholder="Enter city name"
+            class="flex-1 px-3 py-2 md:px-4 md:py-2 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500"
+            required />
+          <button type="submit"
+            class="px-4 py-2 md:px-6 md:py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+            Search
+          </button>
+        </form>
+
+        <div id="weather-result" class="hidden">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-3 md:mb-4">
+            <h3 id="city" class="text-xl md:text-2xl font-bold text-gray-800">City</h3>
+            <div id="icon" class="text-3xl md:text-4xl"></div>
+          </div>
+          <p id="time" class="text-sm md:text-base text-gray-500 mb-2">Time</p>
+          <p id="description" class="text-sm md:text-base mb-3 md:mb-4">Weather Description</p>
+
+          <div class="grid grid-cols-2 gap-3 md:gap-4 text-xs md:text-sm">
+            <div class="bg-gray-50 p-2 md:p-3 rounded-lg">
+              <p class="font-medium">Temperature</p>
+              <p id="temperature" class="text-2xl md:text-3xl text-gray-800">--</p>
+              <p class="text-gray-500">°C</p>
+            </div>
+            <div class="bg-gray-50 p-2 md:p-3 rounded-lg">
+              <p class="font-medium">Humidity</p>
+              <p id="humidity" class="text-lg md:text-xl text-gray-800">--%</p>
+            </div>
+            <div class="bg-gray-50 p-2 md:p-3 rounded-lg">
+              <p class="font-medium">Wind Speed</p>
+              <p id="wind-speed" class="text-lg md:text-xl text-gray-800">-- km/h</p>
+            </div>
+            <div class="bg-gray-50 p-2 md:p-3 rounded-lg">
+              <p class="font-medium">Feels Like</p>
+              <p id="feels-like" class="text-lg md:text-xl text-gray-800">-- °C</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Price Prediction Section -->
+      <section class="bg-white shadow-md rounded-lg p-4 md:p-6">
+        <h2 class="text-lg md:text-xl font-semibold mb-3 md:mb-4">Get the prediction of future prices here</h2>
+        <a href="https://foodpriceprediction-mjhhjfc2maumdrpy6effy4.streamlit.app/" target="_blank"
+          class="inline-block px-4 py-2 md:px-6 md:py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition text-sm md:text-base">
+          Price Prediction
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const sidebarToggle = document.getElementById("sidebarToggle");
+
+    // Toggle sidebar on mobile
+    sidebarToggle.addEventListener("click", () => {
+      sidebar.classList.toggle("hidden");
+    });
+
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('click', (event) => {
+      if (window.innerWidth < 768 && !sidebar.contains(event.target) && event.target !== sidebarToggle) {
+        sidebar.classList.add('hidden');
+      }
+    });
+
+    const form = document.getElementById("search-form");
+    const cityInput = document.getElementById("city-input");
+    const weatherResult = document.getElementById("weather-result");
+
+    const cityEl = document.getElementById("city");
+    const timeEl = document.getElementById("time");
+    const descriptionEl = document.getElementById("description");
+    const temperatureEl = document.getElementById("temperature");
+    const humidityEl = document.getElementById("humidity");
+    const windSpeedEl = document.getElementById("wind-speed");
+    const iconEl = document.getElementById("icon");
+
+    const apiKey = "253bf588935347d6be0155206252007"; // Your API key
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const city = cityInput.value.trim();
+      if (!city) return alert("Please enter a city name");
+
+      try {
+        const response = await fetch(
+          `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${encodeURIComponent(city)}&aqi=no`
+        );
+
+        const data = await response.json();
+
+        // Check if the response has an error
+        if (data.error) {
+          throw new Error(data.error.message || "City not found");
+        }
+
+        // Safely access the data
+        const current = data.current?.[0] || data.current; // handle both array/object
+        const location = data.location;
+
+        if (!current || !location) {
+          throw new Error("Invalid response from weather API");
+        }
+
+        const condition = current.condition?.[0]; // could be undefined
+        const iconUrl = condition?.icon || ""; // default to empty
+        const description = condition?.text || "No description available";
+
+        // Update DOM
+        cityEl.textContent = location.name;
+        timeEl.textContent = new Date().toLocaleString();
+        descriptionEl.textContent = description;
+        temperatureEl.textContent = current.temp_c;
+        humidityEl.textContent = `${current.humidity}%`;
+        windSpeedEl.textContent = `${current.wind_kph} km/h`;
+
+        iconEl.innerHTML = iconUrl
+          ? `<img src="${iconUrl}" alt="Weather Icon" class="w-12 h-12 md:w-16 md:h-16" />`
+          : "";
+
+        weatherResult.classList.remove("hidden");
+      } catch (error) {
+        console.error("Failed to fetch weather:", error);
+        alert("Failed to fetch weather data. Please try again.");
+      }
+    });
+  </script>
+</body>
+
+</html>
